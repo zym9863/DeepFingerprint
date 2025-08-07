@@ -1,47 +1,114 @@
-# Svelte + TS + Vite
+# 深刻指纹 - Deep Fingerprint
 
-This template should help get you started developing with Svelte and TypeScript in Vite.
+一个富有诗意的情感记录与共鸣应用，灵感来源于歌曲《指纹》中的歌词："越仔细越疼，深刻的指纹，留在每个爱过的人，心房里加温"。
 
-## Recommended IDE Setup
+## 🌟 功能特色
 
-[VS Code](https://code.visualstudio.com/) + [Svelte](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode).
+### 记忆指纹 (Memory Fingerprint)
+这是一个匿名的情感记录与共鸣空间。用户可以写下一段关于"差点缘分"的故事、一份未曾言说的情感，或是一个忘不掉的人。这些记录将作为一枚枚独特的"指纹"被封存。
 
-## Need an official Svelte framework?
+- 📝 记录你的情感故事
+- 🎭 选择情感色彩（怀旧、遗憾、思念、苦涩、忧郁）
+- 🔒 选择私密保存或匿名分享到公共空间
 
-Check out [SvelteKit](https://github.com/sveltejs/kit#readme), which is also powered by Vite. Deploy anywhere with its serverless-first approach and adapt to various platforms, with out of the box support for TypeScript, SCSS, and Less, and easily-added support for mdsvex, GraphQL, PostCSS, Tailwind CSS, and more.
+### 余温信箱 (The Echo Mailbox)
+一个寄给过去，却永不寄出的"时光信箱"。用户可以给过去的自己或那个TA写一封信，尽情抒发那些"以为成熟需要不诚恳"而压抑的情感。
 
-## Technical considerations
+- 💌 给过去的自己、那个TA或未知的远方写信
+- 🎈 系统智能匹配相似情感的回音
+- 💝 让你知道你并不孤单
 
-**Why use this over SvelteKit?**
+### 回音廊 (Echo Gallery)
+在这里倾听他人的故事，找到共鸣。每一个指纹都是一段真实的情感，或许你会在这里找到自己的影子。
 
-- It brings its own routing solution which might not be preferable for some users.
-- It is first and foremost a framework that just happens to use Vite under the hood, not a Vite app.
+- 🌈 浏览公开的情感指纹
+- ❤️ 为触动你的故事点亮共鸣
+- 🎯 按情感类型筛选查看
 
-This template contains as little as possible to get started with Vite + TypeScript + Svelte, while taking into account the developer experience with regards to HMR and intellisense. It demonstrates capabilities on par with the other `create-vite` templates and is a good starting point for beginners dipping their toes into a Vite + Svelte project.
+### 我的痕迹 (My Traces)
+管理你的所有记忆指纹和信件，查看你留下的情感痕迹。
 
-Should you later need the extended capabilities and extensibility provided by SvelteKit, the template has been structured similarly to SvelteKit so that it is easy to migrate.
+- 📚 查看所有私密和公开的指纹
+- 📮 回顾写过的信件
+- 📊 统计你的情感记录
 
-**Why `global.d.ts` instead of `compilerOptions.types` inside `jsconfig.json` or `tsconfig.json`?**
+## 🚀 快速开始
 
-Setting `compilerOptions.types` shuts out all other types not explicitly listed in the configuration. Using triple-slash references keeps the default TypeScript setting of accepting type information from the entire workspace, while also adding `svelte` and `vite/client` type information.
-
-**Why include `.vscode/extensions.json`?**
-
-Other templates indirectly recommend extensions via the README, but this file allows VS Code to prompt the user to install the recommended extension upon opening the project.
-
-**Why enable `allowJs` in the TS template?**
-
-While `allowJs: false` would indeed prevent the use of `.js` files in the project, it does not prevent the use of JavaScript syntax in `.svelte` files. In addition, it would force `checkJs: false`, bringing the worst of both worlds: not being able to guarantee the entire codebase is TypeScript, and also having worse typechecking for the existing JavaScript. In addition, there are valid use cases in which a mixed codebase may be relevant.
-
-**Why is HMR not preserving my local component state?**
-
-HMR state preservation comes with a number of gotchas! It has been disabled by default in both `svelte-hmr` and `@sveltejs/vite-plugin-svelte` due to its often surprising behavior. You can read the details [here](https://github.com/rixo/svelte-hmr#svelte-hmr).
-
-If you have state that's important to retain within a component, consider creating an external store which would not be replaced by HMR.
-
-```ts
-// store.ts
-// An extremely simple external store
-import { writable } from 'svelte/store'
-export default writable(0)
+### 安装依赖
+```bash
+pnpm install
 ```
+
+### 开发模式
+```bash
+pnpm dev
+```
+应用将在 http://localhost:5173 启动
+
+### 构建生产版本
+```bash
+pnpm build
+```
+
+### 预览生产版本
+```bash
+pnpm preview
+```
+
+## 🛠 技术栈
+
+- **框架**: Svelte 5
+- **语言**: TypeScript
+- **构建工具**: Vite
+- **包管理器**: pnpm
+- **样式**: CSS with gradients
+- **存储**: LocalStorage (本地存储)
+- **工具库**: 
+  - date-fns (日期处理)
+  - nanoid (ID生成)
+  - uuid (UUID生成)
+
+## 📂 项目结构
+
+```
+src/
+├── components/          # 组件
+│   ├── Navigation.svelte       # 导航栏
+│   ├── Home.svelte            # 首页
+│   ├── MemoryFingerprint.svelte # 记忆指纹
+│   ├── EchoMailbox.svelte     # 余温信箱
+│   ├── EchoGallery.svelte     # 回音廊
+│   └── MyTraces.svelte        # 我的痕迹
+├── stores/              # 状态管理
+│   └── index.ts              # Svelte stores
+├── types/               # 类型定义
+│   └── index.ts              # TypeScript类型
+├── App.svelte          # 主应用组件
+├── main.ts             # 应用入口
+└── app.css             # 全局样式
+```
+
+## 🎨 设计理念
+
+应用采用温暖的渐变色调，以紫色和蓝色为主色调，营造出一种梦幻而温柔的氛围。界面设计简洁优雅，注重用户的情感体验。
+
+## 💾 数据存储
+
+目前应用使用浏览器的 LocalStorage 进行本地数据存储，所有数据都保存在用户的浏览器中，保证隐私安全。
+
+## 🔮 未来计划
+
+- [ ] 添加更多情感标签和分类
+- [ ] 支持图片上传
+- [ ] 添加背景音乐
+- [ ] 支持导出记忆为图片或PDF
+- [ ] 添加时光胶囊功能（定时开启）
+- [ ] 支持云端同步（可选）
+
+## 📝 许可
+
+MIT License
+
+---
+
+> "深刻的指纹，留在每个爱过的人心房里加温"
